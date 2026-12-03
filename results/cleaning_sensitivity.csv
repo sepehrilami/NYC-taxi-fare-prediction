@@ -1,0 +1,3 @@
+,"train draft rules, val all","train draft rules, val passing rule","train + rule, val + rule"
+OLS (generic),3.7984225205202415,3.6749320250428577,3.6088264178911498
+OLS (engineered),3.1885929314034214,3.0527441144993603,2.9230919122435255

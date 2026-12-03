@@ -1,0 +1,11 @@
+,n,share_%
+missing coordinate,1,0.0
+zero coordinate,3968,1.984
+endpoint outside NYC box,4420,2.21
+fare <= $0,22,0.011
+"fare in ($0, $2.50)",3,0.002
+fare > $250,3,0.002
+passenger_count = 0,709,0.354
+passenger_count > 6,1,0.0
+distance < 0.1 km,6807,3.404
+fare < 0.5 x tariff bound (in box),295,0.148

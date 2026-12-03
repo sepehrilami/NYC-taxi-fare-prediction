@@ -1,0 +1,11 @@
+,,diff,ci_low,ci_high
+random,"MLP (improved), seed 42 vs MLP (Phase 3 tuned), seed 42",-0.02976175600444453,-0.049986784781070936,-0.009801477751651615
+random,"MLP (improved), bagged, 10 vs MLP (improved), seed 42",0.00020913205230099763,-0.011784147289179448,0.011899496847401667
+random,"MLP (improved), bagged, 10 vs MLP (improved), seed ensemble of 10",0.011402875331113727,0.0002940307197922044,0.022376415442008732
+random,"MLP (improved), bagged, 10 vs OLS (engineered, ridge zones)",-0.1518604342369656,-0.2141641890705555,-0.10090648483184289
+random,"MLP (improved), bagged, 10 vs OLS (generic)",-0.8011979831733389,-0.9202077583632177,-0.7031076925673908
+temporal,"MLP (improved), seed 42 vs MLP (Phase 3 tuned), seed 42",0.043367771709632574,0.00947055837110773,0.07601028734311625
+temporal,"MLP (improved), bagged, 10 vs MLP (improved), seed 42",-0.10120017068534803,-0.12666814172163765,-0.0770899094618977
+temporal,"MLP (improved), bagged, 10 vs MLP (improved), seed ensemble of 10",0.009150586503630542,-0.005324138083621321,0.022916928802877087
+temporal,"MLP (improved), bagged, 10 vs OLS (engineered, ridge zones)",-0.21852956507664034,-0.2572339637845369,-0.18570062220858868
+temporal,"MLP (improved), bagged, 10 vs OLS (generic)",-1.2619406928769306,-1.3721524067288353,-1.161681928433197

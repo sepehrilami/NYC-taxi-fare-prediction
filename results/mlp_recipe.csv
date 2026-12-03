@@ -1,0 +1,15 @@
+stage,split,incumbent,incumbent_val,best_variant,best_val,best_vs_incumbent,chosen,adopted
+1 Input scaling,random,standardization,2.7886602602950927,Yeo-Johnson power,2.788618652719433,-4.1607575659519114e-05,standardization,False
+1 Input scaling,temporal,standardization,3.5207123323741456,"robust (median, IQR)",3.5043918132415093,-0.016320519132636324,"robust (median, IQR)",True
+2 Target,random,fare in dollars,2.7886602602950927,deviation from fare formula,2.7857646828883147,-0.002895577406778038,fare in dollars,False
+2 Target,temporal,fare in dollars,3.5043918132415093,fare in dollars,3.5043918132415093,0.0,fare in dollars,False
+3 Activation,random,ReLU,2.7886602602950927,logistic,2.7761338689894686,-0.012526391305624163,logistic,True
+3 Activation,temporal,ReLU,3.5043918132415093,logistic,3.500014965861819,-0.00437684737969013,ReLU,False
+4 Learning rate x batch,random,Phase 3 values,2.7761338689894686,"lr 0.0003, batch 64",2.7630697368790518,-0.013064132110416793,"lr 0.0003, batch 64",True
+4 Learning rate x batch,temporal,Phase 3 values,3.5043918132415093,"lr 0.0003, batch 256",3.4999548132552882,-0.004436999986221046,Phase 3 values,False
+4b Learning-rate decay,random,constant learning rate,2.7630697368790518,constant learning rate,2.7630697368790518,0.0,constant learning rate,False
+4b Learning-rate decay,temporal,constant learning rate,3.5043918132415093,constant learning rate,3.5043918132415093,0.0,constant learning rate,False
+5 Solver,random,Adam,2.7630697368790518,Adam,2.7630697368790518,0.0,Adam,False
+5 Solver,temporal,Adam,3.5043918132415093,L-BFGS,3.486765344951021,-0.017626468290488084,L-BFGS,True
+6 Averaging,random,one network (mean),2.7640119362213533,seed ensemble,2.7535493560878934,-0.010462580133459909,seed ensemble,True
+6 Averaging,temporal,one network (mean),3.5054764998590344,seed ensemble,3.451283260415297,-0.05419323944373744,seed ensemble,True

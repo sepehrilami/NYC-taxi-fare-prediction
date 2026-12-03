@@ -1,0 +1,11 @@
+,,diff,ci_low,ci_high
+random,"OLS (engineered, ridge zones) vs OLS (engineered)",-0.01393772996283138,-0.07134308358388135,0.038097488213935445
+random,"OLS (engineered, ridge zones) vs OLS (generic)",-0.6493375489363733,-0.7363213902930638,-0.5729157689062241
+random,"MLP (tuned), seed 42 vs MLP (engineered)",0.00922155374016631,-0.009489689363590736,0.028018417603090425
+random,"MLP (tuned), seed 42 vs OLS (engineered, ridge zones)",-0.12230781028482207,-0.1825783788796608,-0.06942717379051808
+random,"MLP (tuned), seed 42 vs OLS (generic)",-0.7716453592211954,-0.8866014729563514,-0.6761314362648357
+temporal,"OLS (engineered, ridge zones) vs OLS (engineered)",-1.3322676295501878e-15,-2.6645352591003757e-15,0.0
+temporal,"OLS (engineered, ridge zones) vs OLS (generic)",-1.0434111278002902,-1.1486122082484038,-0.9497413098761094
+temporal,"MLP (tuned), seed 42 vs MLP (engineered)",-0.009221931806423722,-0.03275772836445605,0.015694699932545648
+temporal,"MLP (tuned), seed 42 vs OLS (engineered, ridge zones)",-0.16069716610092488,-0.18804442842791927,-0.13069691117063081
+temporal,"MLP (tuned), seed 42 vs OLS (generic)",-1.204108293901215,-1.3160770706509761,-1.1051703320546598

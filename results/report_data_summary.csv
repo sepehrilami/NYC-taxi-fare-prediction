@@ -1,0 +1,20 @@
+,value
+raw trips,200000
+raw columns,9
+cleaned trips,191474
+first pickup,2009-01-01
+last pickup,2015-06-30
+"trips per full year, min",28806
+"trips per full year, max",30732
+share 1 passenger,0.6938435505603894
+share 1-2 passengers,0.8419419869016159
+km median,2.189179242533857
+km 90th pct,7.029785206983637
+share km < 5,0.8232971578386622
+share km > 30,9.400754149388429e-05
+fare median,8.5
+fare 90th pct,20.1
+fare 99th pct,52.0
+share fare > 80,0.0006371622256807713
+fare skewness,3.1719091263411405
+share airport trips,0.054801174049740435

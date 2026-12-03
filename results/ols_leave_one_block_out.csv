@@ -1,0 +1,7 @@
+,val RMSE increase when dropped ($)
+interactions,0.12720950882421533
+OD-pair effect,0.07725629527756217
+grid geometry,0.015835669711493416
+KMeans zones (one-hot),0.01406879335856237
+time regime & windows,0.012263576329761161
+urban zones,0.006520183549647562

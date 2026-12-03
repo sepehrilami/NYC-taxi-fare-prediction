@@ -1,0 +1,9 @@
+split,model,val_RMSE,test_RMSE,test_RMSE_sd,rules
+random,"Phase 3 tuned, one network (mean of 10 seeds)",2.7874356458508545,2.9238506281359675,0.007157798374512348,per seed
+random,"Phase 3 tuned, seed ensemble of 10",2.751456834023698,2.889464810609763,,floor + JFK flat
+random,"MLP (improved), seed ensemble of 10 (phase3_mlp.ipynb)",2.7535493560878934,2.87808968338759,,none
+random,"MLP (improved), bagged, 10 (phase3_mlp.ipynb)",2.777020019400185,2.889492558718704,,none
+temporal,"Phase 3 tuned, one network (mean of 10 seeds)",3.521407799780671,3.23116281066766,0.010987924437384838,per seed
+temporal,"Phase 3 tuned, seed ensemble of 10",3.468485006121335,3.1700198845771945,,floor + JFK flat
+temporal,"MLP (improved), seed ensemble of 10 (phase3_mlp.ipynb)",3.4472430584796285,3.1644051911302156,,JFK flat
+temporal,"MLP (improved), bagged, 10 (phase3_mlp.ipynb)",3.4595194469584447,3.173555777633846,,JFK flat

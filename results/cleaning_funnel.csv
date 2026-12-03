@@ -1,0 +1,8 @@
+step,remaining,dropped,kept_%
+raw,200000,0,100.0
+drop missing,199999,1,100.0
+both ends inside NYC box,195580,4419,97.79
+"fare in [$2.50, $250]",195558,22,97.78
+"passengers in [1, 6]",194872,686,97.44
+distance >= 0.1 km,191766,3106,95.88
+fare >= 0.5 x tariff bound,191474,292,95.74
