@@ -20,6 +20,18 @@ Test RMSE in dollars. The random split (70/15/15) tests trips like the training 
 - **Tuning the MLP's size gives no test gain** (a flat plateau of configurations), and most changes to training (scaling, activation, learning rate, batch size, Adam vs. L-BFGS) are within seed noise. **Averaging networks from different random starts** is the one change that helps on both test sets; bootstrap bagging is slightly worse.
 - **Known rule changes must be inputs.** With only a continuous year, the MLP turns the 2012 fare step into a ramp and over-predicts 2014–2015 fares by \$1.10; given the fare-change date, its bias is −\$0.06.
 
+### External check: Kaggle's test set
+
+The same random-split models were scored as late submissions to the Kaggle competition [2], which evaluates RMSE on 9,914 test trips. `kaggle_submission.py` refits them, checks that each reproduces its test RMSE on our random split, and writes the submission files. Kaggle's test trips are not cleaned: 130 of them have a straight-line distance under 0.1 km or an endpoint outside NYC and are priced by fallback rules (see the script's docstring).
+
+| Model | Our random-split test | Kaggle test |
+|---|---|---|
+| Linear regression, proposal features | 3.69 | 4.01 |
+| Linear regression, engineered features | 3.04 | 3.42 |
+| MLP, average of 10 networks (Phase 3 tuned settings) | 2.89 | **3.23** |
+
+Every model scores about \$0.33 higher on Kaggle, but the ranking and the gaps hold: the MLP is \$0.18 better than the engineered linear model, and features give 76% of the total gain. In squared terms, Kaggle adds about the same error to every model (2.1–2.4 \$²). That pattern is consistent with an error source no model can fix, such as uncleaned fares and the trips priced by fallback rules.
+
 ## Data
 
 `archive.zip` contains `uber.csv`: 200,000 New York trips from January 2009 to June 2015, with a row index, a trip key, the fare (target), the pickup time, pickup and dropoff coordinates, and the passenger count. It is the Kaggle *Uber Fares Dataset* [1], released under CC0: Public Domain. Its trips and fare structure match the Kaggle *New York City Taxi Fare Prediction* competition data [2]. The code reads the zip directly, so there is nothing to extract. Cleaning keeps 191,474 trips (95.7%).
@@ -42,6 +54,7 @@ Test RMSE in dollars. The random split (70/15/15) tests trips like the training 
 | `taxi/evaluate.py` | RMSE, MAE, R², bias, segment tables, paired bootstrap for RMSE differences |
 | `taxi/plots.py` | Figures |
 | `report_figures.py` | Summary figures (`figures/fig_*.png`) and tables (`results/report_*.csv`); refits the five Phase 2 models and checks their test RMSE against the notebook's tables |
+| `kaggle_submission.py` | Late submissions to the Kaggle competition: refits three random-split models, checks their test RMSE, prices the competition's test trips (with fallback rules for trips the cleaning would drop), and writes `kaggle/submission_*.csv` |
 | `experiments/` | Side analyses: `od_encoder_validation.py` (origin–destination encoder comparison, validation only) and `tuned_ensemble_check.py` (ten-network ensemble of the tuned MLP), with their CSV outputs |
 | `taxi_linreg_vs_mlp.py` | Original preliminary script, kept for reference |
 | `figures/`, `results/` | Figures (PNG) and tables (CSV) written by the notebooks and scripts |
@@ -77,6 +90,12 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel
 ```
 
 Each notebook rewrites its files in `figures/` and `results/`, and all randomness is seeded (`SEED = 42`). The Phase 2 notebook takes about 9 minutes; `report_figures.py` and the later notebooks read its zone settings from `results/ols_zone_grid.csv`. `phase3_tuning.ipynb` takes about 25 minutes (4 parallel fits). `phase3_mlp.ipynb` took about 7.5 hours on a 16 GB laptop, dominated by L-BFGS and the small learning rates; setting `SMOKE_DIR` to a folder runs it as a quick code check. The notebooks are committed with their outputs, so the results can be read without running anything.
+
+To rebuild the Kaggle submissions, download `test.csv` and `sample_submission.csv` from the competition page [2] into `kaggle/` (competition data, not included here), then run the script below (about 5 minutes, after the notebooks):
+
+```bash
+python kaggle_submission.py
+```
 
 ## References
 

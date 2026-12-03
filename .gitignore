@@ -8,6 +8,9 @@ figures/slide_*.png
 CLAUDE.md
 .claude/
 
+# Kaggle competition data and submissions (competition rules; train.csv is 5.6 GB)
+kaggle/
+
 # Python and Jupyter
 __pycache__/
 *.pyc
